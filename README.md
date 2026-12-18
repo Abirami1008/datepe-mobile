@@ -1,56 +1,100 @@
-# Welcome to your Expo app 👋
+# DatePe – Profile Photo Analysis App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+DatePe is a mobile application that helps users check the quality of their dating profile photos and understand how they can improve them.
 
-## Get started
+I built this project using React Native and Expo for the mobile application, with Node.js and Express for the backend. It allows users to select a photo, upload it and receive feedback about its quality.
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+- Select and preview a photo before uploading.
+- Remove or change the selected photo.
+- Validate image type and file size.
+- Analyse photo quality and display a score out of 10.
+- Show feedback about face visibility, sharpness, lighting and background.
+- Provide practical suggestions to improve the photo.
+- Display whether the photo is suitable or needs improvement.
 
-2. Start the app
+## Technologies Used
 
-   ```bash
-   npx expo start
-   ```
+**Frontend**
+- React Native
+- Expo
+- TypeScript
 
-In the output, you'll find options to open the app in a
+**Backend**
+- Node.js
+- Express.js
+- Multer
+- Google Gemini API
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## How It Works
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+1. The user selects a photo from the device.
+2. The app validates the selected image.
+3. The image is sent to the backend using FormData.
+4. The backend processes the image and requests a quality assessment.
+5. The backend calculates the final score using the category scores.
+6. The result and improvement suggestions are displayed in the app.
 
-## Get a fresh project
+## Scoring Method
 
-When you're ready, run:
+The overall photo quality score is calculated using four factors:
+
+| Factor | Weight |
+|---|---:|
+| Face visibility | 35% |
+| Sharpness | 30% |
+| Lighting | 20% |
+| Background and framing | 15% |
+
+The score is adjusted based on certain image-quality limitations, such as severe blur or the absence of a visible person.
+
+## Image Handling
+
+Uploaded images are temporarily stored in memory using Multer. They are not permanently saved on the backend.
+
+The Gemini API key is configured through an environment variable and kept on the backend rather than exposed in the mobile application.
+
+## Running the Project
+
+**Backend**
 
 ```bash
-npm run reset-project
+cd backend
+npm install
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Create a `.env` file in the backend folder and add:
 
-### Other setup steps
+```env
+GEMINI_API_KEY=your_api_key
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Start the backend:
 
-## Learn more
+```bash
+npm start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+**Frontend**
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm install
+npx expo start
+```
 
-## Join the community
+## What I Learned
 
-Join our community of developers creating universal apps.
+While building this project, I got practical experience with React Native, connecting a mobile application to a backend API, handling image uploads using Multer and working with image analysis responses.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+I also learned how to validate uploaded files, calculate scores on the backend and display the results clearly in a mobile application.
+
+## Future Improvements
+
+- Improve analysis response time and error handling.
+- Add support for analysing multiple photos.
+- Allow users to compare photo scores.
+
+---
+
+**Developed as part of the DatePe Full Stack Mobile App Developer assignment.**
