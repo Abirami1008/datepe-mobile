@@ -18,10 +18,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
-const API_URL =
-  Platform.OS === 'android'
-    ? 'http://127.0.0.1:5000'
-    : 'http://localhost:5000';
+// const API_URL =
+//   Platform.OS === 'android'
+//     ? 'http://127.0.0.1:5000'
+//     : 'http://localhost:5000';
+
+const API_URL = 'https://datepe-mobile.onrender.com';
 
 type PhotoAnalysis = {
   suitability: string;
